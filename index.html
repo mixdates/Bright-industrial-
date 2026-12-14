@@ -4,173 +4,152 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES</title>
-<link rel="preload" as="image" href="logo.png">
-<link rel="preload" as="image" href="bg.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{color:#111;padding-bottom:90px}
 .bg-fixed{position:fixed;inset:0;z-index:-2;background:url('bg.jpg') center center / cover no-repeat fixed}
-.bg-overlay{position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.55)}
-.topbar{background:#00a651;color:#fff;padding:8px 20px;font-size:13px;display:flex;justify-content:space-between;font-weight:700}
-header{background:rgba(255,255,255,.97);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px rgba(0,0,0,.07);z-index:10}
+.bg-overlay{position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.45)}
+.topbar{background:rgba(0,0,0,.65);color:#eafff2;padding:5px 12px;font-size:11px;text-align:center;font-weight:600;letter-spacing:.3px}
+header{background:rgba(255,255,255,.92);padding:6px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 1px 8px rgba(0,0,0,.06);z-index:10}
 .logo-wrap{text-align:center;cursor:pointer}
-.logo-wrap img{width:90px;height:90px;object-fit:contain;animation:breathe 3.5s ease-in-out infinite, shine 3.5s ease-in-out infinite;border-radius:50%;background:#fff}
+.logo-wrap img{width:62px;height:62px;object-fit:contain;animation:breathe 3.5s ease-in-out infinite, shine 3.5s ease-in-out infinite;border-radius:50%;background:#fff}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes shine{0%,100%{filter:drop-shadow(0 0 2px #00ff88)}50%{filter:drop-shadow(0 0 18px #00ff88) brightness(1.15)}}
-.logo-text{font-size:11px;font-weight:900;color:#00a651;line-height:1.1}
+.logo-text{font-size:9px;font-weight:900;color:#00a651;line-height:1.1}
 .btn{background:#00a651;color:#fff;border:0;padding:13px 20px;border-radius:30px;font-weight:800;cursor:pointer}
-.btn-dark{background:#111}
-.btn-white{background:#fff;color:#00a651}
-.btn-light{background:#fff;color:#00a651;border:2px solid #00a651}
-.hero{padding:22px 16px;text-align:center}
-.hero-logo img{width:230px;max-width:85%;animation:breathe 3.5s ease-in-out infinite, shine 3.5s ease-in-out infinite;border-radius:50%;background:#fff;padding:8px;box-shadow:0 10px 30px rgba(0,166,81,.3)}
-.hero h1{font-size:32px;line-height:1.1;margin:12px 0}
-.hero h1 span{color:#00a651}
-.hero-card{background:#fff;border:2px solid #eafff2;border-radius:18px;padding:20px;max-width:520px;margin:20px auto;box-shadow:0 8px 20px rgba(0,0,0,.1);text-align:left}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn-dark{background:#111}.btn-white{background:#fff;color:#00a651}.btn-light{background:#fff;color:#00a651;border:2px solid #00a651;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:800}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 16px;text-align:center}
+.hero-logo img{width:250px;max-width:85%;animation:breathe 3.5s ease-in-out infinite, shine 3.5s ease-in-out infinite;border-radius:50%;background:#fff;padding:8px;box-shadow:0 10px 30px rgba(0,166,81,.35)}
+.hero h1{font-size:34px;line-height:1.1;margin:12px 0;text-shadow:0 2px 10px #fff}.hero h1 span{color:#00a651}
+.hero-sub{font-weight:800;color:#00a651;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:20px}
+.hero-desc{background:rgba(255,255,255,.85);padding:10px 14px;border-radius:14px;margin:10px 0;max-width:620px}
+.two-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.two-btns button{background:#fff;color:#00a651;border:2px solid #00a651;padding:14px 20px;border-radius:30px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .wrap{max-width:1100px;margin:auto;padding:20px}
-.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
-.trust div{background:#fff;border:1px solid #d4ffdf;color:#006e36;padding:10px 14px;border-radius:20px;font-weight:700;font-size:13px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}.trust div{background:#fff;border:1px solid #d4ffdf;color:#006e36;padding:10px 14px;border-radius:20px;font-weight:700;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);cursor:pointer}
-.card img{width:100%;height:170px;object-fit:cover}
-.card-body{padding:16px}
+.card{background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card img{width:100%;height:170px;object-fit:cover}.card-body{padding:16px}
 .price-tag{background:#fff3cd;color:#7a5b00;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:700;display:inline-block;margin-bottom:10px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{background:#fff;padding:18px;border-radius:16px;text-align:center;border:1px solid #d4ffdf}
-.step b{font-size:28px;color:#00a651}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.step{background:#fff;padding:18px;border-radius:16px;text-align:center;border:1px solid #d4ffdf}.step b{font-size:28px;color:#00a651}
 .section{margin-top:30px;background:rgba(255,255,255,.94);border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
 .dark{background:#00a651;color:#fff;border-radius:20px;padding:28px;text-align:center}
 .points{background:#fff8e1;border:1px solid #ffe08a;padding:16px;border-radius:14px;text-align:center}
 footer{background:#111;color:#fff;padding:25px 20px;text-align:center}
-#ownerPanel{display:none}
-.about-box p{color:#444;line-height:1.7;margin:8px 0}
-.about-box ul{margin:10px 0 10px 18px;color:#333;line-height:1.8}
-.wallet{background:#fff;border:2px solid #00a651;border-radius:18px;padding:20px}
-.wallet-stat{background:#f0fff5;padding:14px;border-radius:12px;text-align:center;border:1px solid #d4ffdf}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.wallet{background:#fff;border:2px solid #00a651;border-radius:18px;padding:20px}.wallet-stat{background:#f0fff5;padding:14px;border-radius:12px;text-align:center;border:1px solid #d4ffdf}
 .pay-box{background:#f0fff5;border:1px solid #d4ffdf;border-radius:14px;padding:16px;margin-top:12px}
 .gps-box{background:#eafff2;border:1px solid #00a651;border-radius:12px;padding:12px;margin:8px 0;text-align:center;font-size:13px}
 .float-wa{position:fixed;bottom:18px;right:18px;z-index:999;background:#fff;color:#00a651;border:2px solid #00a651;border-radius:50px;padding:13px 18px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;gap:8px;animation:breathe 3s ease-in-out infinite}
 .float-wa span{background:#00a651;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+/* BOOKING DASHBOARD MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;overflow:auto;padding:16px}
+.modal-box{background:#fff;max-width:600px;margin:20px auto;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-head{background:#00a651;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.modal-head button{background:#fff;color:#00a651;border:0;width:36px;height:36px;border-radius:50%;font-weight:900;cursor:pointer;font-size:18px}
+.tabs{display:flex;background:#f0fff5}.tabs button{flex:1;padding:13px;border:0;background:transparent;font-weight:800;cursor:pointer;color:#006e36}.tabs button.active{background:#00a651;color:#fff}
+.tab{padding:18px;display:none}.tab.active{display:block}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#f0fff5;border:1px solid #d4ffdf;padding:12px;border-radius:12px;text-align:center}
+.send-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.chem-tag{background:#eafff2;color:#006e36;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block}
+#ownerPanel{display:none}
 </style>
 </head>
 <body>
 <div class="bg-fixed"></div><div class="bg-overlay"></div>
-<div class="topbar"><span>📍 Bakau House, Gambia | Worldwide</span><span>⭐ Trusted • Licensed • Insured</span></div>
-<header><div class="logo-wrap" onclick="logoTap()"><img src="logo.png" alt="BRIGHT"><div class="logo-text">BRIGHT INDUSTRIAL<br>CLEANING & PEST CONTROL</div></div><button class="btn-light" onclick="openWA()" style="padding:10px 16px;border-radius:20px;cursor:pointer">💬 Chat CEO</button></header>
+<div class="topbar">✨ Setting The Standard In Professional Cleaning, Pest Control & Facility Excellence — Trusted • Licensed • Insured</div>
+<header><div class="logo-wrap" onclick="logoTap()"><img src="logo.png" alt="BRIGHT"><div class="logo-text">BRIGHT INDUSTRIAL<br>CLEANING & PEST CONTROL</div></div><button class="btn-light" onclick="openWA()">💬 Chat CEO</button></header>
 
 <div class="hero">
 <div class="hero-logo" onclick="logoTap()"><img src="logo.png" alt="BRIGHT LOGO"></div>
-<p style="font-size:12px;color:#666">Tap Logo 5x = CEO Secret</p>
+<p style="font-size:12px;color:#333;background:rgba(255,255,255,.8);padding:3px 10px;border-radius:10px">Tap Logo 5x = CEO Secret</p>
 <h1>BRIGHT INDUSTRIAL<br><span>CLEANING & PEST CONTROL SERVICES</span></h1>
-<p style="font-weight:800;color:#00a651">Excellence in Cleaning. Commitment to Quality. Confidence in Every Service.</p>
-<p>Professional Cleaning, Pest Control & Facility Maintenance for Corporate, Government, Commercial, Industrial, Hospitality & Private Clients.</p>
-<button class="btn" onclick="document.getElementById('book').scrollIntoView()">📅 BOOK FREE INSPECTION</button>
-<button class="btn btn-dark" onclick="askPrice('General Enquiry')">💬 ASK CEO FOR PRICE</button>
-<div class="hero-card" id="book">
-<h3>📋 Professional Booking Form - Send to CEO</h3>
-<input id="bkName" placeholder="Full Name / Company Name *">
-<input id="bkPhone" placeholder="Your WhatsApp Number *">
-<input id="bkLocation" placeholder="Location / Address * e.g Bakau, Banjul">
-<select id="bkService"><option>Industrial and Commercial Cleaning</option><option>Corporate and Institutional Cleaning</option><option>Deep Cleaning and Specialized Cleaning</option><option>Pest Control and Fumigation</option><option>Building and Facility Maintenance</option><option>Post-Construction Cleaning</option></select>
-<input id="bkDate" type="date">
-<textarea id="bkNote" placeholder="Your Message - What do you want us to clean?"></textarea>
-<select id="bkPay"><option>Pay On Site After Work</option><option>Pay Now Via Wave - To CEO Wave</option></select>
-<div class="gps-box">
-<b>📍 GPS Location Tracking</b><br><span id="gpsStatus">GPS not shared yet - Click below to share live location with CEO</span><br>
-<button class="btn" onclick="getGPS()" style="margin-top:8px">📍 Share My Live Location With CEO</button>
-</div>
-<button class="btn" onclick="submitBooking()">✅ SEND BOOKING TO CEO ON WHATSAPP →</button>
-<p style="font-size:12px;color:#777;margin-top:8px">Saved in BRIGHT PAY Wallet. CEO will see your live location.</p>
-</div>
+<p class="hero-sub">Excellence in Cleaning. Commitment to Quality. Confidence in Every Service.</p>
+<p class="hero-desc">Professional Cleaning, Pest Control & Facility Maintenance for Corporate, Government, Commercial, Industrial, Hospitality & Private Clients.</p>
+<div class="two-btns"><button onclick="document.getElementById('storeRoom').scrollIntoView({behavior:'smooth'})">🧪 CHEMICALS STORE — Open Store Room</button><button onclick="document.getElementById('teamAds').scrollIntoView({behavior:'smooth'})">🎬 BRIGHT TEAM WORK ADS — See All Videos</button></div>
+<!-- BOOK NOW = OPENS PROFESSIONAL DASHBOARD -->
+<button class="btn" onclick="openBooking()" style="margin-top:6px;font-size:17px;padding:16px 30px">📅 BOOK NOW — Open Booking Dashboard</button>
+<button class="btn btn-dark" onclick="askPrice('General Enquiry')" style="margin-top:8px">💬 ASK CEO FOR PRICE</button>
 </div>
 
 <div class="wrap">
 <div class="trust"><div>✔️ Professional Team - Green Top, Black Down</div><div>✔️ Free Inspection</div><div>✔️ Pest Control Experts</div><div>✔️ BRIGHT PAY Wallet</div><div>✔️ GPS Live Tracking</div></div>
-
-<div class="section" id="about"><div class="about-box">
-<span style="background:#00a651;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800">CORPORATE PROFILE</span>
-<h2 style="margin-top:14px">BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES</h2>
-<p style="font-weight:700;color:#00a651">Excellence in Cleaning. Commitment to Quality. Confidence in Every Service.</p>
-<h3>About Us</h3>
-<p>Bright Industrial Cleaning Services is a professional cleaning, pest control and facility maintenance company committed to delivering high-standard, reliable and comprehensive environmental cleaning solutions.</p>
-<p>We serve corporate organizations, government institutions, commercial establishments, industrial facilities, hospitality businesses and private clients. Our approach is built on professionalism, operational efficiency, quality assurance and a strong commitment to customer satisfaction.</p>
-<p>We understand the importance of maintaining clean, safe and professionally managed environments. Through structured operations, competent personnel and effective service management, we strive to deliver solutions that meet the expectations and operational requirements of our clients.</p>
-<h3>Our Mode of Operations</h3>
-<p>Our service delivery is guided by systematic planning, professional coordination, operational supervision and quality control. Every assignment is approached with careful assessment, appropriate resource allocation and clearly defined service objectives.</p>
-<p>We prioritize efficiency, workplace safety, accountability and consistent performance to ensure that projects are executed professionally and in accordance with agreed client requirements.</p>
-<h3>Our Core Services</h3>
-<ul><li>Industrial and Commercial Cleaning</li><li>Corporate and Institutional Cleaning</li><li>Deep Cleaning and Specialized Cleaning</li><li>Pest Control and Fumigation</li><li>Building and Facility Maintenance</li><li>Post-Construction Cleaning</li></ul>
-<h3>Our Corporate Commitment</h3>
-<p>At Bright Industrial Cleaning Services, we are committed to building lasting business relationships through integrity, reliability, accountability and excellence in service delivery.</p>
-<p>We welcome strategic partnerships, corporate service agreements, government contracts, institutional tenders, subcontracting opportunities and large-scale commercial and industrial projects.</p>
-<p>Our objective is simple: to become a trusted service partner by consistently delivering professional solutions, measurable value and dependable results.</p>
-<div style="background:#00a651;color:#fff;padding:18px;border-radius:14px;margin-top:16px"><h3>BUSINESS ENQUIRIES & PARTNERSHIPS</h3><p>We invite corporate organizations, government agencies, institutions, businesses and property managers to engage our team for professional consultations, project assessments, service proposals and contract opportunities.</p><button class="btn btn-white" onclick="askPrice('Corporate Partnership / Contract Enquiry')" style="margin-top:10px">💬 ASK CEO FOR PRICE / PROPOSAL</button></div>
-<p style="text-align:center;font-weight:800;margin-top:14px">BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES<br><span style="font-weight:400;color:#666">Your Trusted Partner in Professional Cleaning and Facility Solutions.</span></p>
+<div class="section" id="storeRoom"><h2>🧪 CHEMICALS STORE ROOM — Click To Open</h2><p style="color:#666">All chemicals with names + what it can do. No price on site — Ask CEO For Price. CEO Only Can Upload.</p><br><div id="chemList" class="grid"></div></div>
+<div class="section" id="teamAds"><h2>🎬 BRIGHT TEAM WORK ADS — Cleaning Entertainment System</h2><p style="color:#666">Watch our team in action. International Ads + Cleaning Entertainment. CEO Only Can Upload Videos.</p><div class="points" style="margin-top:12px"><h3>Your Points: <span id="myPoints">0</span></h3><p>Watch 1 Ad = +10 Points = Discount When CEO Gives You Price</p></div><div id="adsList" style="margin-top:14px"></div></div>
+<div class="section" id="about"><span style="background:#00a651;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800">CORPORATE PROFILE</span><h2 style="margin-top:14px">BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES</h2><p style="font-weight:700;color:#00a651">Excellence in Cleaning. Commitment to Quality. Confidence in Every Service.</p><p style="color:#444;line-height:1.7">Bright Industrial Cleaning Services is a professional cleaning, pest control and facility maintenance company committed to delivering high-standard, reliable and comprehensive environmental cleaning solutions.</p><p style="color:#444;line-height:1.7">We serve corporate organizations, government institutions, commercial establishments, industrial facilities, hospitality businesses and private clients. Our approach is built on professionalism, operational efficiency, quality assurance and a strong commitment to customer satisfaction.</p><h3>Our Mode of Operations</h3><p style="color:#444;line-height:1.7">Our service delivery is guided by systematic planning, professional coordination, operational supervision and quality control. Every assignment is approached with careful assessment, appropriate resource allocation and clearly defined service objectives.</p><h3>Our Core Services</h3><ul style="margin:10px 0 10px 18px;color:#333;line-height:1.8"><li>Industrial and Commercial Cleaning</li><li>Corporate and Institutional Cleaning</li><li>Deep Cleaning and Specialized Cleaning</li><li>Pest Control and Fumigation</li><li>Building and Facility Maintenance</li><li>Post-Construction Cleaning</li></ul><h3>Our Corporate Commitment</h3><p style="color:#444;line-height:1.7">At Bright Industrial Cleaning Services, we are committed to building lasting business relationships through integrity, reliability, accountability and excellence in service delivery.</p><p style="color:#444;line-height:1.7">We welcome strategic partnerships, corporate service agreements, government contracts, institutional tenders, subcontracting opportunities and large-scale commercial and industrial projects.</p><div style="background:#00a651;color:#fff;padding:18px;border-radius:14px;margin-top:16px"><h3>BUSINESS ENQUIRIES & PARTNERSHIPS</h3><p>We invite corporate organizations, government agencies, institutions, businesses and property managers to engage our team for professional consultations, project assessments, service proposals and contract opportunities.</p><button class="btn btn-white" onclick="askPrice('Corporate Partnership / Contract Enquiry')" style="margin-top:10px">💬 ASK CEO FOR PRICE / PROPOSAL</button></div><p style="text-align:center;font-weight:800;margin-top:14px">BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES<br><span style="font-weight:400;color:#666">Your Trusted Partner in Professional Cleaning and Facility Solutions.</span></p></div>
+<div class="section" id="services"><h2>Our Professional Services — Click To Open</h2><p style="color:#666">Click any card to ask CEO for price. No price on site.</p><br><div class="grid">
+<div class="card" onclick="askPrice('Industrial and Commercial Cleaning')"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800"><div class="card-body"><h3>🏭 Industrial & Commercial Cleaning</h3><p>Factories, warehouses, shops.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
+<div class="card" onclick="askPrice('Corporate and Institutional Cleaning')"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800"><div class="card-body"><h3>🏢 Corporate & Institutional Cleaning</h3><p>Offices, schools, hospitals, government.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
+<div class="card" onclick="askPrice('Deep Cleaning')"><img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800"><div class="card-body"><h3>🧹 Deep & Specialized Cleaning</h3><p>Deep clean, carpet, sofa, tiles, windows.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
+<div class="card" onclick="askPrice('Pest Control and Fumigation')"><img src="https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=800"><div class="card-body"><h3>🐜 Pest Control & Fumigation</h3><p>Cockroaches, mosquitoes, rats, termites, bed bugs.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
+<div class="card" onclick="askPrice('Building and Facility Maintenance')"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"><div class="card-body"><h3>🔧 Building & Facility Maintenance</h3><p>Facility upkeep, maintenance contracts.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
+<div class="card" onclick="askPrice('Post-Construction Cleaning')"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800"><div class="card-body"><h3>🏗️ Post-Construction Cleaning</h3><p>After building / renovation.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn">Ask CEO For Price</button></div></div>
 </div></div>
-
-<div class="section" id="services"><h2>Our Professional Services - Click To Open</h2><p style="color:#666">Click any card to ask CEO for price. No price on site.</p><br><div class="grid">
-<div class="card" onclick="askPrice('Industrial and Commercial Cleaning')"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800"><div class="card-body"><h3>🏭 Industrial & Commercial Cleaning</h3><p>Factories, warehouses, shops.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Industrial and Commercial Cleaning')">Ask CEO For Price</button></div></div>
-<div class="card" onclick="askPrice('Corporate and Institutional Cleaning')"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800"><div class="card-body"><h3>🏢 Corporate & Institutional Cleaning</h3><p>Offices, schools, hospitals, government.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Corporate and Institutional Cleaning')">Ask CEO For Price</button></div></div>
-<div class="card" onclick="askPrice('Deep Cleaning')"><img src="https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800"><div class="card-body"><h3>🧹 Deep & Specialized Cleaning</h3><p>Deep clean, carpet, sofa, tiles, windows.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Deep Cleaning')">Ask CEO For Price</button></div></div>
-<div class="card" onclick="askPrice('Pest Control and Fumigation')"><img src="https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=800"><div class="card-body"><h3>🐜 Pest Control & Fumigation</h3><p>Cockroaches, mosquitoes, rats, termites, bed bugs.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Pest Control and Fumigation')">Ask CEO For Price</button></div></div>
-<div class="card" onclick="askPrice('Building and Facility Maintenance')"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"><div class="card-body"><h3>🔧 Building & Facility Maintenance</h3><p>Facility upkeep, maintenance contracts.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Building and Facility Maintenance')">Ask CEO For Price</button></div></div>
-<div class="card" onclick="askPrice('Post-Construction Cleaning')"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800"><div class="card-body"><h3>🏗️ Post-Construction Cleaning</h3><p>After building / renovation.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Post-Construction Cleaning')">Ask CEO For Price</button></div></div>
-</div></div>
-
-<div class="section"><h2>How It Works - 3 Simple Steps</h2><br><div class="steps"><div class="step"><b>1</b><h3>Book Free Inspection</h3><p>Fill form + Share GPS. We visit FREE.</p></div><div class="step"><b>2</b><h3>CEO Gives You Price</h3><p>No price on site. CEO quotes best price.</p></div><div class="step"><b>3</b><h3>We Clean - You Relax</h3><p>Pay via Wave OR Pay On Site After Work.</p></div></div></div>
-
-<div class="section" id="wallet"><h2>💰 BRIGHT PAY Wallet - All Data Saved</h2><p style="color:#666">Bookings, Uploads, Payments & GPS Locations saved inside system.</p><br><div class="wallet"><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="wallet-stat"><h3 id="wBookings">0</h3><p>Bookings</p></div><div class="wallet-stat"><h3 id="wPayments">0</h3><p>Payments</p></div><div class="wallet-stat"><h3 id="wPoints2">0</h3><p>Points</p></div></div><div class="pay-box"><h3>💳 How To Pay</h3><p><b>Option 1 - Wave:</b> Send to CEO Wave - Ask CEO in WhatsApp for Wave number</p><p><b>Option 2 - Pay On Site After Work:</b> We clean first, you pay after you are happy.</p><input id="payName" placeholder="Your Name"><input id="payAmount" placeholder="Amount Paid e.g 1500"><select id="payMethod"><option>Wave - To CEO</option><option>Pay On Site After Work - Cash</option><option>Pay On Site After Work - Wave</option></select><button class="btn" onclick="recordPayment()">✅ Record Payment in BRIGHT PAY</button><div id="payList" style="margin-top:12px"></div></div><div style="margin-top:14px"><h3>📋 Recent Bookings Saved</h3><div id="walletBookings"></div></div></div></div>
-
-<div class="section" id="shop"><h2>🛒 Shop - Chemicals & Products - Click To Open</h2><p style="color:#666">Only CEO can upload. All prices - Ask CEO.</p><br><div id="shopList" class="grid"></div></div>
-
-<div class="section" id="earn"><h2>🎬 Watch Ads & Earn Discount - Click To Open</h2><div class="points"><h3>Your Points: <span id="myPoints">0</span></h3><p>Watch 1 Ad = +10 Points = Discount When CEO Gives You Price</p></div><div id="adsList" style="margin-top:14px"></div></div>
-
-<div class="section"><div id="ownerPanel" class="card" style="border:3px solid #00a651;padding:20px"><h2>👑 CEO DASHBOARD - SECRET ACCESS ONLY</h2><p>Logo 5x + Code 7777. Customers cannot see this. GPS Live Tracking for CEO.</p><h3 style="margin-top:14px">Upload Ad Video</h3><input id="adTitle" placeholder="Ad Title"><input id="adVideo" placeholder="Video Link"><button class="btn" onclick="addAd()">Publish Ad</button><h3 style="margin-top:14px">Upload Shop Product</h3><input id="pName" placeholder="Product Name"><input id="pImg" placeholder="Image Link"><button class="btn" onclick="addProduct()">Publish Product - Ask CEO Price</button><h3 style="margin-top:14px">All Bookings + GPS Live Location + Payments - CEO View</h3><div id="allBookings"></div><div id="allPayments"></div><button class="btn btn-dark" onclick="ceoLogout()" style="margin-top:10px">Logout CEO</button></div></div>
-
+<div class="section"><h2>How It Works - 3 Simple Steps</h2><br><div class="steps"><div class="step"><b>1</b><h3>Book Free Inspection</h3><p>Click BOOK NOW, Fill form + Share GPS. We visit FREE.</p></div><div class="step"><b>2</b><h3>CEO Gives You Price</h3><p>No price on site. CEO quotes best price.</p></div><div class="step"><b>3</b><h3>We Clean - You Relax</h3><p>Pay via Wave OR Pay On Site After Work.</p></div></div></div>
+<div class="section"><div id="ownerPanel" style="border:3px solid #00a651;padding:20px;border-radius:16px"><h2>👑 CEO DASHBOARD - SECRET ACCESS ONLY</h2><p>Logo 5x + Code 7777. Customers cannot see this. GPS Live Tracking for CEO.</p><h3 style="margin-top:14px">📹 Upload Team Work Ad Video - CEO Only</h3><input id="adTitle" placeholder="Ad Title e.g Bright Team Deep Cleaning Banjul"><input id="adVideo" placeholder="Video Link - YouTube Embed Link"><button class="btn" onclick="addAd()">Publish Ad Video</button><h3 style="margin-top:14px">🧪 Upload Chemical To Store Room - CEO Only</h3><input id="cName" placeholder="Chemical Name e.g Bright Multi-Purpose Cleaner"><input id="cUse" placeholder="What it can do e.g Cleans floors, tiles, kills germs"><input id="cImg" placeholder="Image Link - Optional"><button class="btn" onclick="addChem()">Publish Chemical - No Price</button><h3 style="margin-top:14px">All Bookings + GPS Live Location + Payments + Emails - CEO View</h3><div id="allBookings"></div><div id="allPayments"></div><button class="btn btn-dark" onclick="ceoLogout()" style="margin-top:10px">Logout CEO</button></div></div>
 <div class="section"><div class="dark"><h2>Not Sure Of Price? Ask CEO Directly.</h2><p style="margin:12px 0">We don't show prices on site. CEO gives you fair price after FREE inspection.</p><button class="btn btn-white" onclick="askPrice('General Enquiry')">💬 ASK CEO FOR PRICE ON WHATSAPP</button></div></div>
-
 </div>
-<footer>BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES • Bakau House, Gambia • Worldwide • © 2026<br>No Price On Site - Ask CEO For Price • GPS Tracking Enabled</footer>
-<!-- LIGHT WHATSAPP BUTTON - NO NUMBER ON SCREEN -->
+<footer>BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES • Setting The Standard In Professional Cleaning & Facility Excellence • © 2026<br>No Price On Site - Ask CEO For Price • GPS Tracking Enabled</footer>
 <button class="float-wa" onclick="openWA()"><span>💬</span> Chat CEO</button>
+
+<!-- PROFESSIONAL BOOKING DASHBOARD - OPENS ON BOOK NOW -->
+<div class="modal" id="bookingModal"><div class="modal-box">
+<div class="modal-head"><div><h2>📅 BRIGHT BOOKING DASHBOARD</h2><p style="font-size:12px;opacity:.9">Professional • Secure • Saved In System</p></div><button onclick="closeBooking()">✕</button></div>
+<div class="tabs"><button class="active" onclick="showTab('tabBook',this)">📋 Book Now</button><button onclick="showTab('tabPay',this)">💳 Payment</button><button onclick="showTab('tabMy',this)">📂 My Bookings</button></div>
+<!-- TAB 1 - BOOK -->
+<div class="tab active" id="tabBook">
+<div class="stat-row"><div class="stat"><h3 id="statBook">0</h3><p>Bookings</p></div><div class="stat"><h3 id="statPay">0</h3><p>Payments</p></div><div class="stat"><h3 id="statPts">0</h3><p>Points</p></div></div>
+<input id="bkName" placeholder="Full Name / Company Name *"><input id="bkPhone" placeholder="Your WhatsApp Number *"><input id="bkEmail" placeholder="Your Email (Optional - For Email Booking)"><input id="bkLocation" placeholder="Location / Address * e.g Bakau, Banjul"><select id="bkService"><option>Industrial and Commercial Cleaning</option><option>Corporate and Institutional Cleaning</option><option>Deep Cleaning and Specialized Cleaning</option><option>Pest Control and Fumigation</option><option>Building and Facility Maintenance</option><option>Post-Construction Cleaning</option></select><input id="bkDate" type="date"><textarea id="bkNote" placeholder="Your Message - What do you want us to clean?"></textarea><select id="bkPay"><option>Pay On Site After Work</option><option>Pay Now Via Wave - To CEO Wave</option></select>
+<div class="gps-box"><b>📍 GPS Location Tracking</b><br><span id="gpsStatus">GPS not shared yet - Click below to share live location with CEO</span><br><button class="btn" onclick="getGPS()" style="margin-top:8px">📍 Share My Live Location With CEO</button></div>
+<p style="font-size:13px;color:#666;text-align:center">Choose how to send to CEO:</p>
+<div class="send-row"><button class="btn" onclick="submitBooking('whatsapp')">💬 SEND VIA WHATSAPP →</button><button class="btn btn-dark" onclick="submitBooking('email')">📧 SEND VIA EMAIL →</button></div>
+<p style="font-size:12px;color:#888;text-align:center;margin-top:8px">Saved in BRIGHT Data System automatically. CEO will see your live location.</p>
+</div>
+<!-- TAB 2 - PAYMENT -->
+<div class="tab" id="tabPay"><h3>💳 Record Payment - BRIGHT PAY</h3><input id="payName" placeholder="Your Name"><input id="payAmount" placeholder="Amount Paid e.g 1500"><select id="payMethod"><option>Wave - To CEO</option><option>Pay On Site After Work - Cash</option><option>Pay On Site After Work - Wave</option></select><button class="btn" onclick="recordPayment()">✅ Record Payment - Saved</button><div id="payList" style="margin-top:12px"></div></div>
+<!-- TAB 3 - MY BOOKINGS -->
+<div class="tab" id="tabMy"><h3>📂 My Bookings - Saved In System</h3><div id="myBookingsList"></div><button class="btn" onclick="openWA()" style="margin-top:12px">💬 Chat CEO About My Booking</button></div>
+</div></div>
+
 <script>
-var CEO_CODE="7777";var isCEO=false;var tapCount=0,lastTap=0;var CEO_WA="220872681900";
+var CEO_CODE="7777";var isCEO=false;var tapCount=0,lastTap=0;var CEO_WA="220872681900";var CEO_EMAIL="brightindustrialgambia@gmail.com";
 var currentGPS="Not shared";var currentGPSLink="";
 var points=parseInt(localStorage.getItem("bright_points")||"0");
-var products=JSON.parse(localStorage.getItem("bright_products")||'[{"name":"Floor Cleaner 5L","img":"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800"},{"name":"Pest Control Spray","img":"https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=800"}]');
-var ads=JSON.parse(localStorage.getItem("bright_ads")||'[{"title":"BRIGHT Deep Cleaning Promo","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"}]');
-function saveAll(){localStorage.setItem("bright_products",JSON.stringify(products));localStorage.setItem("bright_ads",JSON.stringify(ads));localStorage.setItem("bright_points",points);}
-function getGPS(){
-  document.getElementById("gpsStatus").innerText="Getting your live location... Please allow location.";
-  if(!navigator.geolocation){document.getElementById("gpsStatus").innerText="GPS not supported on this phone. Please type your location.";return;}
-  navigator.geolocation.getCurrentPosition(function(pos){
-    var lat=pos.coords.latitude, lng=pos.coords.longitude;
-    currentGPS=lat.toFixed(6)+", "+lng.toFixed(6);
-    currentGPSLink="https://www.google.com/maps?q="+lat+","+lng;
-    document.getElementById("gpsStatus").innerHTML="✅ GPS Shared: "+currentGPS+"<br><a href='"+currentGPSLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View My Live Location on Map</a>";
-  },function(){document.getElementById("gpsStatus").innerText="GPS denied. Please type your location manually in Location box.";});
-}
+var chems=JSON.parse(localStorage.getItem("bright_chems")||'[{"name":"Bright Multi-Purpose Cleaner","use":"Cleans floors, tiles, walls, tables. Kills germs. For homes, offices, hospitals.","img":"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800"},{"name":"Bright Glass & Window Cleaner","use":"Makes glass, mirrors, windows shine, no streaks. For offices, hotels, shops.","img":"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800"},{"name":"Bright Degreaser Pro","use":"Removes heavy oil, grease in kitchens, factories, garages.","img":"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800"},{"name":"Bright Disinfectant - Germ Killer","use":"Kills bacteria, viruses. For toilets, hospitals, schools.","img":"https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800"},{"name":"Bright Pest Control Spray","use":"Kills cockroaches, mosquitoes, ants, bed bugs. Safe when used by Bright Team.","img":"https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=800"},{"name":"Bright Floor Shine Polish","use":"Makes tiles and floors shine like new. For malls, offices, homes.","img":"https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?w=800"}]');
+var ads=JSON.parse(localStorage.getItem("bright_ads")||'[{"title":"BRIGHT Team - Deep Cleaning In Action","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"},{"title":"BRIGHT Team - Pest Control & Fumigation","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"}]');
+function saveAll(){localStorage.setItem("bright_chems",JSON.stringify(chems));localStorage.setItem("bright_ads",JSON.stringify(ads));localStorage.setItem("bright_points",points);}
+function openBooking(){document.getElementById("bookingModal").style.display="block";renderMyBookings();renderPayments();updateStats();}
+function closeBooking(){document.getElementById("bookingModal").style.display="none";}
+function showTab(id,btn){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");}
+function updateStats(){var b=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var p=JSON.parse(localStorage.getItem("bright_payments")||"[]");document.getElementById("statBook").innerText=b.length;document.getElementById("statPay").innerText=p.length;document.getElementById("statPts").innerText=points;}
+function getGPS(){document.getElementById("gpsStatus").innerText="Getting your live location... Please allow location.";if(!navigator.geolocation){document.getElementById("gpsStatus").innerText="GPS not supported. Please type your location.";return;}navigator.geolocation.getCurrentPosition(function(pos){var lat=pos.coords.latitude,lng=pos.coords.longitude;currentGPS=lat.toFixed(6)+", "+lng.toFixed(6);currentGPSLink="https://www.google.com/maps?q="+lat+","+lng;document.getElementById("gpsStatus").innerHTML="✅ GPS Shared: "+currentGPS+"<br><a href='"+currentGPSLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View My Live Location on Map</a>";},function(){document.getElementById("gpsStatus").innerText="GPS denied. Please type your location manually.";});}
 function askPrice(s){window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent("Hello BRIGHT CEO, I want price for: "+s+". Please give me your best price. My location: "+currentGPS+" "+currentGPSLink),"_blank");}
-function openWA(){
-  var text="Hello BRIGHT CEO 👋\n\nI want to book Cleaning / Pest Control Service.\n\n*Name:*\n*Location:*\n*Service:*\n*Message:*\n\nPlease give me price. My live location: "+currentGPS+" "+currentGPSLink;
-  window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");
+function openWA(){var text="Hello BRIGHT CEO 👋\n\nI want to book Cleaning / Pest Control Service.\n\n*Name:*\n*Location:*\n*Service:*\n*Message:*\n\nPlease give me price. My live location: "+currentGPS+" "+currentGPSLink;window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");}
+function logoTap(){var now=Date.now();if(now-lastTap>2000){tapCount=0;}lastTap=now;tapCount++;if(tapCount>=5){tapCount=0;var code=prompt("CEO SECRET KEY - Enter Code:");if(code===CEO_CODE){isCEO=true;document.getElementById("ownerPanel").style.display="block";document.getElementById("ownerPanel").scrollIntoView();renderChems();renderAds();renderBookings();renderPayments();alert("Welcome CEO - Dashboard Opened - All Data, GPS, Videos, Chemicals Ready");}else if(code!==null){alert("Wrong Code");}}}
+function submitBooking(method){
+var n=document.getElementById("bkName").value,ph=document.getElementById("bkPhone").value,em=document.getElementById("bkEmail").value,loc=document.getElementById("bkLocation").value,s=document.getElementById("bkService").value,d=document.getElementById("bkDate").value,msg=document.getElementById("bkNote").value,pay=document.getElementById("bkPay").value;
+if(!n||!ph||!loc){alert("Please fill Name, WhatsApp and Location");return;}
+var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");all.push({name:n,phone:ph,email:em,location:loc,service:s,date:d,message:msg,payment:pay,gps:currentGPS,gpsLink:currentGPSLink,method:method,time:new Date().toLocaleString()});localStorage.setItem("bright_bookings",JSON.stringify(all));
+var text="*NEW BOOKING - BRIGHT INDUSTRIAL*\n\n*Name:* "+n+"\n*Phone:* "+ph+"\n*Email:* "+(em||"Not given")+"\n*Location:* "+loc+"\n*Service:* "+s+"\n*Date:* "+d+"\n*Message:* "+msg+"\n*Payment:* "+pay+"\n*GPS Live Location:* "+currentGPS+"\n*Map:* "+currentGPSLink+"\n\nPlease give me price CEO.";
+if(method==="whatsapp"){window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");alert("✅ Booking SAVED in Data System + Sent to CEO on WhatsApp!");}
+else{var subj="NEW BOOKING - "+s+" - "+n;var body=text.replace(/\*/g,"");window.location.href="mailto:"+CEO_EMAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);alert("✅ Booking SAVED in Data System + Email App Opened - Press Send to send to CEO!");}
+renderBookings();renderMyBookings();updateStats();closeBooking();
 }
-function logoTap(){var now=Date.now();if(now-lastTap>2000){tapCount=0;}lastTap=now;tapCount++;if(tapCount>=5){tapCount=0;var code=prompt("CEO SECRET KEY - Enter Code:");if(code===CEO_CODE){isCEO=true;document.getElementById("ownerPanel").style.display="block";document.getElementById("ownerPanel").scrollIntoView();renderShop();renderAds();renderBookings();renderWallet();alert("Welcome CEO - Dashboard Opened - GPS Tracking ON");}else if(code!==null){alert("Wrong Code");}}}
-function submitBooking(){var n=document.getElementById("bkName").value,ph=document.getElementById("bkPhone").value,loc=document.getElementById("bkLocation").value,s=document.getElementById("bkService").value,d=document.getElementById("bkDate").value,msg=document.getElementById("bkNote").value,pay=document.getElementById("bkPay").value;if(!n||!ph||!loc){alert("Please fill Name, WhatsApp and Location");return;}var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");all.push({name:n,phone:ph,location:loc,service:s,date:d,message:msg,payment:pay,gps:currentGPS,gpsLink:currentGPSLink});localStorage.setItem("bright_bookings",JSON.stringify(all));var text="*NEW BOOKING - BRIGHT INDUSTRIAL*\n\n*Name:* "+n+"\n*Phone:* "+ph+"\n*Location:* "+loc+"\n*Service:* "+s+"\n*Date:* "+d+"\n*Message:* "+msg+"\n*Payment:* "+pay+"\n*GPS Live Location:* "+currentGPS+"\n*Map:* "+currentGPSLink+"\n\nPlease give me price CEO.";window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");alert("Booking Saved in BRIGHT PAY + GPS Shared! Sent to CEO.");renderBookings();renderWallet();}
-function recordPayment(){var n=document.getElementById("payName").value,a=document.getElementById("payAmount").value,m=document.getElementById("payMethod").value;if(!n||!a){alert("Enter Name and Amount");return;}var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");all.push({name:n,amount:a,method:m,date:new Date().toLocaleDateString()});localStorage.setItem("bright_payments",JSON.stringify(all));alert("Payment Recorded in BRIGHT PAY! Received: "+a+" via "+m);renderWallet();renderPayments();}
-function renderShop(){var h="";products.forEach(function(p,i){h+='<div class="card"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+'</h3><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice(\''+p.name+'\')">Ask CEO For Price</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delProduct('+i+')">Delete (CEO)</button>':"")+'</div></div>';});document.getElementById("shopList").innerHTML=h;}
-function renderAds(){document.getElementById("myPoints").innerText=points;var h="";ads.forEach(function(a,i){h+='<div class="card" style="padding:16px"><h3>'+a.title+'</h3><iframe width="100%" height="220" src="'+a.video+'" frameborder="0" allowfullscreen loading="lazy" style="border-radius:12px"></iframe><button class="btn" style="margin-top:10px" onclick="watchAd()">▶ Watch Full Ad +10 Points</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delAd('+i+')">Delete Ad (CEO)</button>':"")+'</div>';});document.getElementById("adsList").innerHTML=h;}
-function watchAd(){points+=10;saveAll();renderAds();renderWallet();alert("Well done! +10 Points. Total: "+points);}
-function ceoLogout(){isCEO=false;document.getElementById("ownerPanel").style.display="none";renderShop();renderAds();}
-function addAd(){var t=document.getElementById("adTitle").value,v=document.getElementById("adVideo").value;if(!t||!v){alert("Enter Title and Video Link");return;}ads.push({title:t,video:v});saveAll();renderAds();alert("Ad Published!");}
-function addProduct(){var n=document.getElementById("pName").value,im=document.getElementById("pImg").value||"https://via.placeholder.com/400x220?text=BRIGHT+Product";if(!n){alert("Enter Product Name");return;}products.push({name:n,img:im});saveAll();renderShop();alert("Product Published!");}
-function delProduct(i){if(!isCEO)return;products.splice(i,1);saveAll();renderShop();}
+function recordPayment(){var n=document.getElementById("payName").value,a=document.getElementById("payAmount").value,m=document.getElementById("payMethod").value;if(!n||!a){alert("Enter Name and Amount");return;}var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");all.push({name:n,amount:a,method:m,date:new Date().toLocaleDateString()});localStorage.setItem("bright_payments",JSON.stringify(all));alert("✅ Payment SAVED in BRIGHT PAY System! Received: "+a+" via "+m);renderPayments();updateStats();}
+function renderChems(){var h="";chems.forEach(function(c,i){h+='<div class="card"><img src="'+c.img+'"><div class="card-body"><span class="chem-tag">🧪 BRIGHT CHEMICAL</span><h3 style="margin-top:8px">'+c.name+'</h3><p style="color:#444;line-height:1.6">'+c.use+'</p><div class="price-tag">Price: Ask CEO For Price</div><br><button class="btn" onclick="askPrice(\''+c.name+'\')">Ask CEO For Price</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delChem('+i+')">Delete (CEO)</button>':"")+'</div></div>';});document.getElementById("chemList").innerHTML=h;}
+function renderAds(){document.getElementById("myPoints").innerText=points;var h="";ads.forEach(function(a,i){h+='<div class="card" style="padding:16px;margin-bottom:12px"><h3>'+a.title+'</h3><iframe width="100%" height="240" src="'+a.video+'" frameborder="0" allowfullscreen loading="lazy" style="border-radius:12px;margin-top:8px"></iframe><button class="btn" style="margin-top:10px" onclick="watchAd()">▶ Watch Full Ad +10 Points</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delAd('+i+')">Delete Ad (CEO)</button>':"")+'</div>';});document.getElementById("adsList").innerHTML=h;}
+function watchAd(){points+=10;saveAll();renderAds();updateStats();alert("Well done! +10 Points. Total: "+points);}
+function ceoLogout(){isCEO=false;document.getElementById("ownerPanel").style.display="none";renderChems();renderAds();}
+function addAd(){var t=document.getElementById("adTitle").value,v=document.getElementById("adVideo").value;if(!t||!v){alert("Enter Title and Video Link");return;}ads.push({title:t,video:v});saveAll();renderAds();alert("✅ Ad Video Published! Saved in System.");}
+function addChem(){var n=document.getElementById("cName").value,u=document.getElementById("cUse").value,im=document.getElementById("cImg").value||"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800";if(!n||!u){alert("Enter Chemical Name and What it can do");return;}chems.push({name:n,use:u,img:im});saveAll();renderChems();alert("✅ Chemical Published in Store Room! No Price.");}
+function delChem(i){if(!isCEO)return;chems.splice(i,1);saveAll();renderChems();}
 function delAd(i){if(!isCEO)return;ads.splice(i,1);saveAll();renderAds();}
-function renderBookings(){var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var h=all.length?"":"No bookings yet.";all.forEach(function(b){var gpsBtn=b.gpsLink? "<br><a href='"+b.gpsLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View Live Location on Map - "+(b.gps||"")+"</a>":"";h+="<div style='padding:10px 0;border-bottom:1px solid #eee'><b>"+b.name+"</b> - "+b.service+" - "+b.location+" - "+b.date+" - "+b.phone+" - "+b.payment+gpsBtn+"</div>";});document.getElementById("allBookings").innerHTML=h;}
-function renderPayments(){var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");var h=all.length?"":"No payments yet.";all.forEach(function(p){h+="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+p.name+" - Paid "+p.amount+" via "+p.method+" - "+p.date+" - ✅ Received</div>";});document.getElementById("payList").innerHTML=h;var ap=document.getElementById("allPayments");if(ap) ap.innerHTML="<h4 style='margin-top:12px'>Payments Received:</h4>"+h;}
-function renderWallet(){var b=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var p=JSON.parse(localStorage.getItem("bright_payments")||"[]");document.getElementById("wBookings").innerText=b.length;document.getElementById("wPayments").innerText=p.length;document.getElementById("wPoints2").innerText=points;var h=b.length?"":"No bookings yet.";b.slice(-5).reverse().forEach(function(x){var gpsBtn=x.gpsLink? "<br><a href='"+x.gpsLink+"' target='_blank' style='color:#00a651'>📍 View Live Location</a>":"";h="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+x.name+" - "+x.service+" - "+x.location+" - "+x.date+gpsBtn+"</div>"+h;});var wb=document.getElementById("walletBookings");if(wb) wb.innerHTML=h;renderPayments();}
-renderShop();renderAds();renderBookings();renderWallet();
+function renderBookings(){var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var h=all.length?"":"No bookings yet.";all.forEach(function(b){var gpsBtn=b.gpsLink? "<br><a href='"+b.gpsLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View Live Location on Map - "+(b.gps||"")+"</a>":"";h+="<div style='padding:10px 0;border-bottom:1px solid #eee'><b>"+b.name+"</b> - "+b.service+" - "+b.location+" - "+b.date+" - "+b.phone+" - "+(b.email||"")+" - Sent via "+(b.method||"whatsapp").toUpperCase()+" - "+b.payment+gpsBtn+"</div>";});var el=document.getElementById("allBookings");if(el) el.innerHTML=h;}
+function renderMyBookings(){var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var h=all.length?"":"No bookings yet. Click BOOK NOW to book.";all.slice(-10).reverse().forEach(function(b){h+="<div style='padding:10px 0;border-bottom:1px solid #eee'><b>"+b.name+"</b> - "+b.service+" - "+b.location+" - "+b.date+" - ✅ Saved & Sent to CEO via "+(b.method||"whatsapp").toUpperCase()+"</div>";});document.getElementById("myBookingsList").innerHTML=h;}
+function renderPayments(){var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");var h=all.length?"":"No payments yet.";all.forEach(function(p){h+="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+p.name+" - Paid "+p.amount+" via "+p.method+" - "+p.date+" - ✅ Received & Saved</div>";});document.getElementById("payList").innerHTML=h;var ap=document.getElementById("allPayments");if(ap) ap.innerHTML="<h4 style='margin-top:12px'>Payments Received & Saved:</h4>"+h;}
+renderChems();renderAds();renderBookings();renderMyBookings();renderPayments();updateStats();
+window.onclick=function(e){if(e.target.id==="bookingModal"){closeBooking();}}
 </script>
 </body>
 </html>
