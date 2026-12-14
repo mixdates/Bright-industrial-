@@ -9,10 +9,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{color:#111;padding-bottom:90px}
-/* === BACKGROUND FULL SCREEN FIXED - STAYS ONE PLACE === */
 .bg-fixed{position:fixed;inset:0;z-index:-2;background:url('bg.jpg') center center / cover no-repeat fixed}
-.bg-overlay{position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.82);backdrop-filter:blur(1px)}
-/* === END BACKGROUND === */
+.bg-overlay{position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.55)}
 .topbar{background:#00a651;color:#fff;padding:8px 20px;font-size:13px;display:flex;justify-content:space-between;font-weight:700}
 header{background:rgba(255,255,255,.97);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px rgba(0,0,0,.07);z-index:10}
 .logo-wrap{text-align:center;cursor:pointer}
@@ -23,6 +21,7 @@ header{background:rgba(255,255,255,.97);padding:10px 20px;display:flex;justify-c
 .btn{background:#00a651;color:#fff;border:0;padding:13px 20px;border-radius:30px;font-weight:800;cursor:pointer}
 .btn-dark{background:#111}
 .btn-white{background:#fff;color:#00a651}
+.btn-light{background:#fff;color:#00a651;border:2px solid #00a651}
 .hero{padding:22px 16px;text-align:center}
 .hero-logo img{width:230px;max-width:85%;animation:breathe 3.5s ease-in-out infinite, shine 3.5s ease-in-out infinite;border-radius:50%;background:#fff;padding:8px;box-shadow:0 10px 30px rgba(0,166,81,.3)}
 .hero h1{font-size:32px;line-height:1.1;margin:12px 0}
@@ -50,21 +49,19 @@ footer{background:#111;color:#fff;padding:25px 20px;text-align:center}
 .wallet{background:#fff;border:2px solid #00a651;border-radius:18px;padding:20px}
 .wallet-stat{background:#f0fff5;padding:14px;border-radius:12px;text-align:center;border:1px solid #d4ffdf}
 .pay-box{background:#f0fff5;border:1px solid #d4ffdf;border-radius:14px;padding:16px;margin-top:12px}
-.float-wa{position:fixed;bottom:18px;right:18px;z-index:999;background:#fff;color:#00a651;border:2px solid #00a651;border-radius:50px;padding:12px 18px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;gap:8px;animation:breathe 3s ease-in-out infinite}
-.float-wa span{background:#00a651;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gps-box{background:#eafff2;border:1px solid #00a651;border-radius:12px;padding:12px;margin:8px 0;text-align:center;font-size:13px}
+.float-wa{position:fixed;bottom:18px;right:18px;z-index:999;background:#fff;color:#00a651;border:2px solid #00a651;border-radius:50px;padding:13px 18px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;gap:8px;animation:breathe 3s ease-in-out infinite}
+.float-wa span{background:#00a651;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
 </style>
 </head>
 <body>
-<!-- BACKGROUND FIXED - STAYS ONE PLACE -->
-<div class="bg-fixed"></div>
-<div class="bg-overlay"></div>
-
+<div class="bg-fixed"></div><div class="bg-overlay"></div>
 <div class="topbar"><span>📍 Bakau House, Gambia | Worldwide</span><span>⭐ Trusted • Licensed • Insured</span></div>
-<header><div class="logo-wrap" onclick="logoTap()"><img src="logo.png" alt="BRIGHT"><div class="logo-text">BRIGHT INDUSTRIAL<br>CLEANING & PEST CONTROL</div></div><div style="font-weight:800">☎️ 872681900</div></header>
+<header><div class="logo-wrap" onclick="logoTap()"><img src="logo.png" alt="BRIGHT"><div class="logo-text">BRIGHT INDUSTRIAL<br>CLEANING & PEST CONTROL</div></div><button class="btn-light" onclick="openWA()" style="padding:10px 16px;border-radius:20px;cursor:pointer">💬 Chat CEO</button></header>
 
 <div class="hero">
 <div class="hero-logo" onclick="logoTap()"><img src="logo.png" alt="BRIGHT LOGO"></div>
-<p style="font-size:12px;color:#666">Tap Logo 5x = CEO Secret 7777</p>
+<p style="font-size:12px;color:#666">Tap Logo 5x = CEO Secret</p>
 <h1>BRIGHT INDUSTRIAL<br><span>CLEANING & PEST CONTROL SERVICES</span></h1>
 <p style="font-weight:800;color:#00a651">Excellence in Cleaning. Commitment to Quality. Confidence in Every Service.</p>
 <p>Professional Cleaning, Pest Control & Facility Maintenance for Corporate, Government, Commercial, Industrial, Hospitality & Private Clients.</p>
@@ -78,14 +75,18 @@ footer{background:#111;color:#fff;padding:25px 20px;text-align:center}
 <select id="bkService"><option>Industrial and Commercial Cleaning</option><option>Corporate and Institutional Cleaning</option><option>Deep Cleaning and Specialized Cleaning</option><option>Pest Control and Fumigation</option><option>Building and Facility Maintenance</option><option>Post-Construction Cleaning</option></select>
 <input id="bkDate" type="date">
 <textarea id="bkNote" placeholder="Your Message - What do you want us to clean?"></textarea>
-<select id="bkPay"><option>Pay On Site After Work</option><option>Pay Now Via Wave - To CEO Wave 872681900</option></select>
-<button class="btn" onclick="submitBooking()">✅ SEND TO CEO ON WHATSAPP →</button>
-<p style="font-size:12px;color:#777;margin-top:8px">Saved in BRIGHT PAY Wallet. CEO will reply with price.</p>
+<select id="bkPay"><option>Pay On Site After Work</option><option>Pay Now Via Wave - To CEO Wave</option></select>
+<div class="gps-box">
+<b>📍 GPS Location Tracking</b><br><span id="gpsStatus">GPS not shared yet - Click below to share live location with CEO</span><br>
+<button class="btn" onclick="getGPS()" style="margin-top:8px">📍 Share My Live Location With CEO</button>
+</div>
+<button class="btn" onclick="submitBooking()">✅ SEND BOOKING TO CEO ON WHATSAPP →</button>
+<p style="font-size:12px;color:#777;margin-top:8px">Saved in BRIGHT PAY Wallet. CEO will see your live location.</p>
 </div>
 </div>
 
 <div class="wrap">
-<div class="trust"><div>✔️ Professional Team - Green Top, Black Down</div><div>✔️ Free Inspection</div><div>✔️ Pest Control Experts</div><div>✔️ BRIGHT PAY Wallet</div><div>✔️ Wave Payment</div></div>
+<div class="trust"><div>✔️ Professional Team - Green Top, Black Down</div><div>✔️ Free Inspection</div><div>✔️ Pest Control Experts</div><div>✔️ BRIGHT PAY Wallet</div><div>✔️ GPS Live Tracking</div></div>
 
 <div class="section" id="about"><div class="about-box">
 <span style="background:#00a651;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800">CORPORATE PROFILE</span>
@@ -117,31 +118,46 @@ footer{background:#111;color:#fff;padding:25px 20px;text-align:center}
 <div class="card" onclick="askPrice('Post-Construction Cleaning')"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800"><div class="card-body"><h3>🏗️ Post-Construction Cleaning</h3><p>After building / renovation.</p><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice('Post-Construction Cleaning')">Ask CEO For Price</button></div></div>
 </div></div>
 
-<div class="section"><h2>How It Works - 3 Simple Steps</h2><br><div class="steps"><div class="step"><b>1</b><h3>Book Free Inspection</h3><p>Fill form. We visit FREE.</p></div><div class="step"><b>2</b><h3>CEO Gives You Price</h3><p>No price on site. CEO quotes best price.</p></div><div class="step"><b>3</b><h3>We Clean - You Relax</h3><p>Pay via Wave OR Pay On Site After Work.</p></div></div></div>
+<div class="section"><h2>How It Works - 3 Simple Steps</h2><br><div class="steps"><div class="step"><b>1</b><h3>Book Free Inspection</h3><p>Fill form + Share GPS. We visit FREE.</p></div><div class="step"><b>2</b><h3>CEO Gives You Price</h3><p>No price on site. CEO quotes best price.</p></div><div class="step"><b>3</b><h3>We Clean - You Relax</h3><p>Pay via Wave OR Pay On Site After Work.</p></div></div></div>
 
-<div class="section" id="wallet"><h2>💰 BRIGHT PAY Wallet - All Data Saved</h2><p style="color:#666">Bookings, Uploads & Payments saved inside system.</p><br><div class="wallet"><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="wallet-stat"><h3 id="wBookings">0</h3><p>Bookings</p></div><div class="wallet-stat"><h3 id="wPayments">0</h3><p>Payments</p></div><div class="wallet-stat"><h3 id="wPoints2">0</h3><p>Points</p></div></div><div class="pay-box"><h3>💳 How To Pay</h3><p><b>Option 1 - Wave:</b> Send to CEO Wave <b>872681900</b> - BRIGHT INDUSTRIAL</p><p><b>Option 2 - Pay On Site After Work:</b> We clean first, you pay after you are happy.</p><input id="payName" placeholder="Your Name"><input id="payAmount" placeholder="Amount Paid e.g 1500"><select id="payMethod"><option>Wave - 872681900</option><option>Pay On Site After Work - Cash</option><option>Pay On Site After Work - Wave</option></select><button class="btn" onclick="recordPayment()">✅ Record Payment in BRIGHT PAY</button><div id="payList" style="margin-top:12px"></div></div><div style="margin-top:14px"><h3>📋 Recent Bookings Saved</h3><div id="walletBookings"></div></div></div></div>
+<div class="section" id="wallet"><h2>💰 BRIGHT PAY Wallet - All Data Saved</h2><p style="color:#666">Bookings, Uploads, Payments & GPS Locations saved inside system.</p><br><div class="wallet"><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><div class="wallet-stat"><h3 id="wBookings">0</h3><p>Bookings</p></div><div class="wallet-stat"><h3 id="wPayments">0</h3><p>Payments</p></div><div class="wallet-stat"><h3 id="wPoints2">0</h3><p>Points</p></div></div><div class="pay-box"><h3>💳 How To Pay</h3><p><b>Option 1 - Wave:</b> Send to CEO Wave - Ask CEO in WhatsApp for Wave number</p><p><b>Option 2 - Pay On Site After Work:</b> We clean first, you pay after you are happy.</p><input id="payName" placeholder="Your Name"><input id="payAmount" placeholder="Amount Paid e.g 1500"><select id="payMethod"><option>Wave - To CEO</option><option>Pay On Site After Work - Cash</option><option>Pay On Site After Work - Wave</option></select><button class="btn" onclick="recordPayment()">✅ Record Payment in BRIGHT PAY</button><div id="payList" style="margin-top:12px"></div></div><div style="margin-top:14px"><h3>📋 Recent Bookings Saved</h3><div id="walletBookings"></div></div></div></div>
 
 <div class="section" id="shop"><h2>🛒 Shop - Chemicals & Products - Click To Open</h2><p style="color:#666">Only CEO can upload. All prices - Ask CEO.</p><br><div id="shopList" class="grid"></div></div>
 
 <div class="section" id="earn"><h2>🎬 Watch Ads & Earn Discount - Click To Open</h2><div class="points"><h3>Your Points: <span id="myPoints">0</span></h3><p>Watch 1 Ad = +10 Points = Discount When CEO Gives You Price</p></div><div id="adsList" style="margin-top:14px"></div></div>
 
-<div class="section"><div id="ownerPanel" class="card" style="border:3px solid #00a651;padding:20px"><h2>👑 CEO DASHBOARD - SECRET ACCESS ONLY</h2><p>Logo 5x + Code 7777. Customers cannot see this.</p><h3 style="margin-top:14px">Upload Ad Video</h3><input id="adTitle" placeholder="Ad Title"><input id="adVideo" placeholder="Video Link"><button class="btn" onclick="addAd()">Publish Ad</button><h3 style="margin-top:14px">Upload Shop Product</h3><input id="pName" placeholder="Product Name"><input id="pImg" placeholder="Image Link"><button class="btn" onclick="addProduct()">Publish Product - Ask CEO Price</button><h3 style="margin-top:14px">All Bookings + Payments - CEO View</h3><div id="allBookings"></div><div id="allPayments"></div><button class="btn btn-dark" onclick="ceoLogout()" style="margin-top:10px">Logout CEO</button></div></div>
+<div class="section"><div id="ownerPanel" class="card" style="border:3px solid #00a651;padding:20px"><h2>👑 CEO DASHBOARD - SECRET ACCESS ONLY</h2><p>Logo 5x + Code 7777. Customers cannot see this. GPS Live Tracking for CEO.</p><h3 style="margin-top:14px">Upload Ad Video</h3><input id="adTitle" placeholder="Ad Title"><input id="adVideo" placeholder="Video Link"><button class="btn" onclick="addAd()">Publish Ad</button><h3 style="margin-top:14px">Upload Shop Product</h3><input id="pName" placeholder="Product Name"><input id="pImg" placeholder="Image Link"><button class="btn" onclick="addProduct()">Publish Product - Ask CEO Price</button><h3 style="margin-top:14px">All Bookings + GPS Live Location + Payments - CEO View</h3><div id="allBookings"></div><div id="allPayments"></div><button class="btn btn-dark" onclick="ceoLogout()" style="margin-top:10px">Logout CEO</button></div></div>
 
-<div class="section"><div class="dark"><h2>Not Sure Of Price? Ask CEO Directly.</h2><p style="margin:12px 0">We don't show prices on site. CEO gives you fair price after FREE inspection.</p><button class="btn btn-white" onclick="askPrice('General Enquiry')">💬 ASK CEO FOR PRICE ON WHATSAPP - 872681900</button></div></div>
+<div class="section"><div class="dark"><h2>Not Sure Of Price? Ask CEO Directly.</h2><p style="margin:12px 0">We don't show prices on site. CEO gives you fair price after FREE inspection.</p><button class="btn btn-white" onclick="askPrice('General Enquiry')">💬 ASK CEO FOR PRICE ON WHATSAPP</button></div></div>
 
 </div>
-<footer>BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES • Bakau House, Gambia • Worldwide • © 2026<br>☎️ 872681900 • Wave: 872681900 • No Price On Site - Ask CEO For Price</footer>
-<button class="float-wa" onclick="openWA()"><span>💬</span> WhatsApp CEO - 872681900</button>
+<footer>BRIGHT INDUSTRIAL CLEANING & PEST CONTROL SERVICES • Bakau House, Gambia • Worldwide • © 2026<br>No Price On Site - Ask CEO For Price • GPS Tracking Enabled</footer>
+<!-- LIGHT WHATSAPP BUTTON - NO NUMBER ON SCREEN -->
+<button class="float-wa" onclick="openWA()"><span>💬</span> Chat CEO</button>
 <script>
 var CEO_CODE="7777";var isCEO=false;var tapCount=0,lastTap=0;var CEO_WA="220872681900";
+var currentGPS="Not shared";var currentGPSLink="";
 var points=parseInt(localStorage.getItem("bright_points")||"0");
 var products=JSON.parse(localStorage.getItem("bright_products")||'[{"name":"Floor Cleaner 5L","img":"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800"},{"name":"Pest Control Spray","img":"https://images.unsplash.com/photo-1587334274328-64186a80aeee?w=800"}]');
 var ads=JSON.parse(localStorage.getItem("bright_ads")||'[{"title":"BRIGHT Deep Cleaning Promo","video":"https://www.youtube.com/embed/dQw4w9WgXcQ"}]');
 function saveAll(){localStorage.setItem("bright_products",JSON.stringify(products));localStorage.setItem("bright_ads",JSON.stringify(ads));localStorage.setItem("bright_points",points);}
-function askPrice(s){window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent("Hello BRIGHT CEO, I want price for: "+s+". Please give me your best price."),"_blank");}
-function openWA(){window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent("Hello BRIGHT CEO, I want cleaning / pest control service."),"_blank");}
-function logoTap(){var now=Date.now();if(now-lastTap>2000){tapCount=0;}lastTap=now;tapCount++;if(tapCount>=5){tapCount=0;var code=prompt("CEO SECRET KEY - Enter Code:");if(code===CEO_CODE){isCEO=true;document.getElementById("ownerPanel").style.display="block";document.getElementById("ownerPanel").scrollIntoView();renderShop();renderAds();renderBookings();renderWallet();alert("Welcome CEO - Dashboard Opened");}else if(code!==null){alert("Wrong Code");}}}
-function submitBooking(){var n=document.getElementById("bkName").value,ph=document.getElementById("bkPhone").value,loc=document.getElementById("bkLocation").value,s=document.getElementById("bkService").value,d=document.getElementById("bkDate").value,msg=document.getElementById("bkNote").value,pay=document.getElementById("bkPay").value;if(!n||!ph||!loc){alert("Please fill Name, WhatsApp and Location");return;}var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");all.push({name:n,phone:ph,location:loc,service:s,date:d,message:msg,payment:pay});localStorage.setItem("bright_bookings",JSON.stringify(all));var text="*NEW BOOKING - BRIGHT*\n\n*Name:* "+n+"\n*Phone:* "+ph+"\n*Location:* "+loc+"\n*Service:* "+s+"\n*Date:* "+d+"\n*Message:* "+msg+"\n*Payment:* "+pay;window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");alert("Booking Saved in BRIGHT PAY! Sent to CEO.");renderBookings();renderWallet();}
+function getGPS(){
+  document.getElementById("gpsStatus").innerText="Getting your live location... Please allow location.";
+  if(!navigator.geolocation){document.getElementById("gpsStatus").innerText="GPS not supported on this phone. Please type your location.";return;}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lng=pos.coords.longitude;
+    currentGPS=lat.toFixed(6)+", "+lng.toFixed(6);
+    currentGPSLink="https://www.google.com/maps?q="+lat+","+lng;
+    document.getElementById("gpsStatus").innerHTML="✅ GPS Shared: "+currentGPS+"<br><a href='"+currentGPSLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View My Live Location on Map</a>";
+  },function(){document.getElementById("gpsStatus").innerText="GPS denied. Please type your location manually in Location box.";});
+}
+function askPrice(s){window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent("Hello BRIGHT CEO, I want price for: "+s+". Please give me your best price. My location: "+currentGPS+" "+currentGPSLink),"_blank");}
+function openWA(){
+  var text="Hello BRIGHT CEO 👋\n\nI want to book Cleaning / Pest Control Service.\n\n*Name:*\n*Location:*\n*Service:*\n*Message:*\n\nPlease give me price. My live location: "+currentGPS+" "+currentGPSLink;
+  window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");
+}
+function logoTap(){var now=Date.now();if(now-lastTap>2000){tapCount=0;}lastTap=now;tapCount++;if(tapCount>=5){tapCount=0;var code=prompt("CEO SECRET KEY - Enter Code:");if(code===CEO_CODE){isCEO=true;document.getElementById("ownerPanel").style.display="block";document.getElementById("ownerPanel").scrollIntoView();renderShop();renderAds();renderBookings();renderWallet();alert("Welcome CEO - Dashboard Opened - GPS Tracking ON");}else if(code!==null){alert("Wrong Code");}}}
+function submitBooking(){var n=document.getElementById("bkName").value,ph=document.getElementById("bkPhone").value,loc=document.getElementById("bkLocation").value,s=document.getElementById("bkService").value,d=document.getElementById("bkDate").value,msg=document.getElementById("bkNote").value,pay=document.getElementById("bkPay").value;if(!n||!ph||!loc){alert("Please fill Name, WhatsApp and Location");return;}var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");all.push({name:n,phone:ph,location:loc,service:s,date:d,message:msg,payment:pay,gps:currentGPS,gpsLink:currentGPSLink});localStorage.setItem("bright_bookings",JSON.stringify(all));var text="*NEW BOOKING - BRIGHT INDUSTRIAL*\n\n*Name:* "+n+"\n*Phone:* "+ph+"\n*Location:* "+loc+"\n*Service:* "+s+"\n*Date:* "+d+"\n*Message:* "+msg+"\n*Payment:* "+pay+"\n*GPS Live Location:* "+currentGPS+"\n*Map:* "+currentGPSLink+"\n\nPlease give me price CEO.";window.open("https://wa.me/"+CEO_WA+"?text="+encodeURIComponent(text),"_blank");alert("Booking Saved in BRIGHT PAY + GPS Shared! Sent to CEO.");renderBookings();renderWallet();}
 function recordPayment(){var n=document.getElementById("payName").value,a=document.getElementById("payAmount").value,m=document.getElementById("payMethod").value;if(!n||!a){alert("Enter Name and Amount");return;}var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");all.push({name:n,amount:a,method:m,date:new Date().toLocaleDateString()});localStorage.setItem("bright_payments",JSON.stringify(all));alert("Payment Recorded in BRIGHT PAY! Received: "+a+" via "+m);renderWallet();renderPayments();}
 function renderShop(){var h="";products.forEach(function(p,i){h+='<div class="card"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+'</h3><div class="price-tag">Price: Ask CEO For Price</div><button class="btn" onclick="askPrice(\''+p.name+'\')">Ask CEO For Price</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delProduct('+i+')">Delete (CEO)</button>':"")+'</div></div>';});document.getElementById("shopList").innerHTML=h;}
 function renderAds(){document.getElementById("myPoints").innerText=points;var h="";ads.forEach(function(a,i){h+='<div class="card" style="padding:16px"><h3>'+a.title+'</h3><iframe width="100%" height="220" src="'+a.video+'" frameborder="0" allowfullscreen loading="lazy" style="border-radius:12px"></iframe><button class="btn" style="margin-top:10px" onclick="watchAd()">▶ Watch Full Ad +10 Points</button>'+(isCEO?'<button class="btn" style="background:#ff3b30;margin-top:8px" onclick="delAd('+i+')">Delete Ad (CEO)</button>':"")+'</div>';});document.getElementById("adsList").innerHTML=h;}
@@ -151,9 +167,9 @@ function addAd(){var t=document.getElementById("adTitle").value,v=document.getEl
 function addProduct(){var n=document.getElementById("pName").value,im=document.getElementById("pImg").value||"https://via.placeholder.com/400x220?text=BRIGHT+Product";if(!n){alert("Enter Product Name");return;}products.push({name:n,img:im});saveAll();renderShop();alert("Product Published!");}
 function delProduct(i){if(!isCEO)return;products.splice(i,1);saveAll();renderShop();}
 function delAd(i){if(!isCEO)return;ads.splice(i,1);saveAll();renderAds();}
-function renderBookings(){var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var h=all.length?"":"No bookings yet.";all.forEach(function(b){h+="<div style='padding:8px 0;border-bottom:1px solid #eee'><b>"+b.name+"</b> - "+b.service+" - "+b.location+" - "+b.date+" - "+b.phone+" - "+b.payment+"</div>";});document.getElementById("allBookings").innerHTML=h;}
+function renderBookings(){var all=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var h=all.length?"":"No bookings yet.";all.forEach(function(b){var gpsBtn=b.gpsLink? "<br><a href='"+b.gpsLink+"' target='_blank' style='color:#00a651;font-weight:800'>📍 View Live Location on Map - "+(b.gps||"")+"</a>":"";h+="<div style='padding:10px 0;border-bottom:1px solid #eee'><b>"+b.name+"</b> - "+b.service+" - "+b.location+" - "+b.date+" - "+b.phone+" - "+b.payment+gpsBtn+"</div>";});document.getElementById("allBookings").innerHTML=h;}
 function renderPayments(){var all=JSON.parse(localStorage.getItem("bright_payments")||"[]");var h=all.length?"":"No payments yet.";all.forEach(function(p){h+="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+p.name+" - Paid "+p.amount+" via "+p.method+" - "+p.date+" - ✅ Received</div>";});document.getElementById("payList").innerHTML=h;var ap=document.getElementById("allPayments");if(ap) ap.innerHTML="<h4 style='margin-top:12px'>Payments Received:</h4>"+h;}
-function renderWallet(){var b=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var p=JSON.parse(localStorage.getItem("bright_payments")||"[]");document.getElementById("wBookings").innerText=b.length;document.getElementById("wPayments").innerText=p.length;document.getElementById("wPoints2").innerText=points;var h=b.length?"":"No bookings yet.";b.slice(-5).reverse().forEach(function(x){h="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+x.name+" - "+x.service+" - "+x.location+" - "+x.date+"</div>"+h;});var wb=document.getElementById("walletBookings");if(wb) wb.innerHTML=h;renderPayments();}
+function renderWallet(){var b=JSON.parse(localStorage.getItem("bright_bookings")||"[]");var p=JSON.parse(localStorage.getItem("bright_payments")||"[]");document.getElementById("wBookings").innerText=b.length;document.getElementById("wPayments").innerText=p.length;document.getElementById("wPoints2").innerText=points;var h=b.length?"":"No bookings yet.";b.slice(-5).reverse().forEach(function(x){var gpsBtn=x.gpsLink? "<br><a href='"+x.gpsLink+"' target='_blank' style='color:#00a651'>📍 View Live Location</a>":"";h="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+x.name+" - "+x.service+" - "+x.location+" - "+x.date+gpsBtn+"</div>"+h;});var wb=document.getElementById("walletBookings");if(wb) wb.innerHTML=h;renderPayments();}
 renderShop();renderAds();renderBookings();renderWallet();
 </script>
 </body>
